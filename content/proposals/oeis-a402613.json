@@ -1,0 +1,11 @@
+{
+  "id": "oeis-a402613",
+  "title": "Quadratic order of the inventory triangle row sums (OEIS A402613)",
+  "statement": "Start with every counter zero. In row n, starting at row zero, visit columns k from 0 to n in order. In each cell write the current count for k, then immediately increase the counter for the value just written by one. Let a(n) denote the sum of row n. Do there exist positive constants c and C such that c n^2 is at most a(n) and a(n) is at most C n^2 for all sufficiently large n?",
+  "why_open": "Yifeng Zou's November 2026 entry gives a linear lower bound and a quadratic upper bound and reports that the first 10000 terms suggest quadratic growth. This proposal concerns the order of growth only. We disclose a Lean proof of explicit quadratic bounds for review.",
+  "references": ["https://oeis.org/A402613", "https://oeis.org/A032531"],
+  "fields": ["Combinatorics", "Sequences & Series"],
+  "authors": ["Yifeng Zou"],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
