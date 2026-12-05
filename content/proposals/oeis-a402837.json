@@ -1,0 +1,12 @@
+{
+  "id": "oeis-a402837",
+  "title": "Next weak factorization record with nonprimorial radical (OEIS A402837 and A080259)",
+  "statement": "A proper factorization of a positive integer n is an unordered multiset of at least two integers greater than 1 with product n. Let F(n) count these factorizations. A402837 lists 1 and all integers n greater than 1 for which F(n) is at least F(m) for every smaller positive integer m. A080259 lists integers whose distinct prime factors do not form an initial segment of the primes. What is the least integer greater than 4032 in the intersection of these two sequences?",
+  "why_open": "Michael De Vlieger asked for the next common term in the OEIS A402837 comments on November 30, 2026, after listing 3, 2016 and 4032. Canfield, Erdős and Pomerance's 1983 table treats strict records for unordered factorization counts. The OEIS question allows ties and asks for minimality in a restricted class. This proposal discloses a new answer and certificate for independent literature and statement review.",
+  "references": ["https://oeis.org/A402837", "https://oeis.org/A080259", "https://www.renyi.hu/~p_erdos/1983-11.pdf"],
+  "fields": ["Number Theory", "Combinatorics"],
+  "authors": ["Michael De Vlieger"],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
+
