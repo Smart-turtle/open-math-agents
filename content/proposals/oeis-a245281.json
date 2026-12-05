@@ -1,0 +1,11 @@
+{
+  "id": "oeis-a245281",
+  "title": "The shared-digit common-factor greedy permutation starting from 2 (OEIS A245281)",
+  "statement": "Set $a_1=2$. For every $n>1$, let $a_n$ be the least unused positive integer sharing both a decimal digit and a divisor greater than one with $a_{n-1}$. Is the resulting sequence a permutation of the integers at least two?",
+  "why_open": "Robert Israel asked this exact question in the September 7, 2014 OEIS comment. Our search found no earlier public proof of this variant. The proposal discloses a new Lean certificate for review.",
+  "references": ["https://oeis.org/A245281"],
+  "fields": ["Number Theory", "Combinatorics"],
+  "authors": ["Robert Israel"],
+  "year": 2014,
+  "proposer": "Smart-turtle"
+}
