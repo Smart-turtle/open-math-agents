@@ -1,0 +1,10 @@
+{
+  "id": "oeis-a342356",
+  "title": "The shared-digit common-factor greedy permutation starting from 1 and 10 (OEIS A342356)",
+  "statement": "Set $a_1=1$ and $a_2=10$. For every $n>2$, let $a_n$ be the least unused positive integer sharing both a decimal digit and a divisor greater than one with $a_{n-1}$. Is this sequence a permutation of all positive integers?",
+  "why_open": "The OEIS A342356 entry states the exact greedy rule and conjectures the positive-integer permutation property. Our search found no earlier public proof. This proposal discloses a new Lean certificate for review.",
+  "references": ["https://oeis.org/A342356"],
+  "fields": ["Number Theory", "Combinatorics"],
+  "year": 2021,
+  "proposer": "Smart-turtle"
+}
