@@ -1,0 +1,10 @@
+{
+  "id": "oeis-a362861-conjecture-1-ii-bases-3-7",
+  "title": "Every positive even integer is a distinct sum of powers-pairs with bases 3 and 7 (OEIS A362861)",
+  "statement": "Every positive even integer $n$ is a sum of pairwise distinct elements of the set $\\{3^a+7^b:a,b\\in\\mathbf{Z}_{\\ge 0}\\}$. Distinctness refers to the values of the summands.",
+  "why_open": "This is the first assertion of Conjecture 1(ii) in OEIS A362861. The current site entry covers the two fixed diagonal base pairs from part 1(i), and does not classify the pair (3,7). The submission links a new Lean proof; we found no earlier proof of this exact assertion.",
+  "references": ["https://oeis.org/A362861"],
+  "fields": ["Number Theory"],
+  "year": 2023,
+  "proposer": "Smart-turtle"
+}
