@@ -1,0 +1,10 @@
+{
+  "id": "oeis-a350444",
+  "title": "The range conjecture for the exactly-one-common-digit greedy sequence (OEIS A350444)",
+  "statement": "Start at $a_1=1$. At each step take the least unused positive integer with exactly one common decimal digit with the previous term, counting occurrences as in a published OEIS program. Is its range exactly the set of positive integers outside A115853, where membership in A115853 means that every digit present occurs at least twice?",
+  "why_open": "The range assertion is recorded in OEIS A350444. We found no earlier resolution of it. The proposed target links a new Lean refutation covering both published digit-count conventions.",
+  "references": ["https://oeis.org/A350444", "https://oeis.org/A115853"],
+  "fields": ["Number Theory", "Combinatorics"],
+  "year": 2021,
+  "proposer": "Smart-turtle"
+}
