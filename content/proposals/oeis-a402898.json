@@ -1,0 +1,19 @@
+{
+  "id": "oeis-a402898",
+  "title": "Is 358 in the consecutive-block pronic sequence? (OEIS A402898)",
+  "statement": "Do there exist positive integers a and r such that both a and a+1 have exactly 358 decimal digits and r(r+1) is the 716-digit decimal concatenation of a followed by a+1?",
+  "why_open": "In the November 2026 OEIS entry, Jianing Song identifies 358 as the smallest exponent of unknown status. The notes relate membership to 5 being a square modulo 10^358+1, whose full factorization was unavailable. This proposal discloses a direct affirmative answer and a construction for every positive exponent congruent to 2 modulo 4 for independent review.",
+  "references": [
+    "https://oeis.org/A402898",
+    "https://oeis.org/A402898/a402898.pdf",
+    "https://oeis.org/A400935"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Jianing Song"
+  ],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
