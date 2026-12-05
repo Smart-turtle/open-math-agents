@@ -1,0 +1,10 @@
+{
+  "id": "oeis-a362861-conjecture-2",
+  "title": "Distinct sums of two powers with odd bases (OEIS A362861, Conjecture 2)",
+  "statement": "For every pair of positive odd integers $k,m>1$, there exists $N$ such that each even integer $n\\ge N$ can be written as a sum of pairwise distinct elements of the set $\\{k^a+m^b:a,b\\in\\mathbf{Z}_{\\ge 0}\\}$. Distinctness refers to the values of the summands.",
+  "why_open": "OEIS A362861 presents this as Conjecture 2. The existing Left to Solve target concerns the fixed pairs k = m = 5 and k = m = 3. The proposer found no earlier proof of the general statement in the literature search. A new complete Lean certificate is linked in the proposal for statement and literature review.",
+  "references": ["https://oeis.org/A362861"],
+  "fields": ["Number Theory"],
+  "year": 2023,
+  "proposer": "Smart-turtle"
+}
