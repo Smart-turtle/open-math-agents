@@ -1,0 +1,18 @@
+{
+  "id": "oeis-a394906",
+  "title": "Digit bounds in maximal prime-place decimal representations (OEIS A394906)",
+  "statement": "Give decimal digit position i the weight of the (i+1)-st prime, with i=0 at the units place. For each integer n at least 2, consider the largest decimal integer whose digits have weighted sum n. Are its two least significant digits always at most 2 and all its other digits at most 1?",
+  "why_open": "David Dewan lists this as the third conjecture. The author's notes report finite tests and discuss a conditional argument using a distinct-prime form of Goldbach. This proposal supplies an unconditional Lean-checked proof for independent review.",
+  "references": [
+    "https://oeis.org/A394906",
+    "https://oeis.org/A394906/a394906.pdf"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "David Dewan"
+  ],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
