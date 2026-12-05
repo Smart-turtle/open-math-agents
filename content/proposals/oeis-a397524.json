@@ -1,0 +1,18 @@
+{
+  "id": "oeis-a397524",
+  "title": "Equal decimal digit sums of squares, cubes and fourth powers without trailing zeros (OEIS A397524)",
+  "statement": "For a positive integer m, let s(m) be the sum of its digits in base 10. Are there infinitely many positive integers n not divisible by 10 such that s(n^2)=s(n^3)=s(n^4)?",
+  "why_open": "Vincenzo Manto's entry explicitly asks whether infinitely many such integers survive the exclusion of trailing zeros. Its table provides finite data. This proposal supplies an explicit infinite family and a Lean-checked proof for independent review.",
+  "references": [
+    "https://oeis.org/A397524",
+    "https://oeis.org/A397524/b397524.txt"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Vincenzo Manto"
+  ],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
