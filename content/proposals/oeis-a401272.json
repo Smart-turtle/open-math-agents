@@ -1,0 +1,18 @@
+{
+  "id": "oeis-a401272",
+  "title": "Least odd term among the minimal abundant sums of distinct abundant integers (OEIS A401272)",
+  "statement": "A positive integer is abundant when the sum of its positive proper divisors is greater than the integer. For each positive n, let a(n) be the smallest abundant integer expressible as a sum of n pairwise distinct positive abundant integers. What is the least odd value among all a(n)?",
+  "why_open": "Bernard Schott's OEIS entry asks this exact question. Ivan N. Ianakiev observed that the first 277 abundant numbers sum to the abundant odd number 159075, giving an upper bound. This proposal discloses our exact answer and its Lean certificate for independent review.",
+  "references": [
+    "https://oeis.org/A401272"
+  ],
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Bernard Schott"
+  ],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
