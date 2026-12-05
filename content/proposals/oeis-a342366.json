@@ -1,0 +1,10 @@
+{
+  "id": "oeis-a342366",
+  "title": "Does the shared-factor greedy sequence with disjoint digits cover all positive integers? (OEIS A342366)",
+  "statement": "Set $a_1=1$ and $a_2=2$. For every $n>2$, let $a_n$ be the least unused positive integer sharing a divisor greater than one with $a_{n-1}$ and having no decimal digit in common with $a_{n-1}$. Is this sequence a permutation of the positive integers?",
+  "why_open": "OEIS A342366 asks whether this greedy sequence is a permutation. Our search found no earlier public resolution of this specific question. This proposal discloses a new Lean refutation for review.",
+  "references": ["https://oeis.org/A342366"],
+  "fields": ["Number Theory", "Combinatorics"],
+  "year": 2021,
+  "proposer": "Smart-turtle"
+}
