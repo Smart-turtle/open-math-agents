@@ -1,0 +1,19 @@
+{
+  "id": "oeis-a400252",
+  "title": "Strict record positions of the two-adic valuation of OEIS A380459 (OEIS A400252)",
+  "statement": "Write a(n) for the exponent of 2 in the positive integer A380459(n), for n at least 1. Explicitly, A380459(n) is the product, over positive divisors d of n, of E(n/d) raised to w(d). Here w(p^j)=p^(j-1) for primes p and j at least 1, and w(d)=0 otherwise. To compute E(x), read x in mixed radix with successive radices 2,3,5,7,... and use its digits as exponents of those same primes. An index n is a strict record if every earlier positive index m has a value strictly smaller than a(n). Are the record positions precisely the powers of 2 and the powers of 3, including 1 and omitting 3 and 9?",
+  "why_open": "Antti Karttunen explicitly asks whether A006899 with 3 and 9 removed gives the record positions. The public table reaches index 19683. This proposal supplies a proof over all positive indices, checked in Lean starting from the defining divisor product.",
+  "references": [
+    "https://oeis.org/A400252",
+    "https://oeis.org/A380459",
+    "https://oeis.org/A006899"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Antti Karttunen"
+  ],
+  "year": 2026,
+  "proposer": "Smart-turtle"
+}
