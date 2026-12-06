@@ -1,0 +1,19 @@
+{
+  "id": "oeis-a342367",
+  "title": "The shared-digit coprime greedy permutation of positive integers (OEIS A342367)",
+  "statement": "Let $a_1=1$. For each integer $n\\ge2$, choose $a_n$ as the least positive integer not among $a_1,\\ldots,a_{n-1}$ that shares at least one digit with $a_{n-1}$ in their ordinary base-ten expansions (without leading zeros) and satisfies $\\gcd(a_n,a_{n-1})=1$. Is this rule well-defined for all $n$, and is the resulting sequence a permutation of the positive integers?",
+  "why_open": "Scott R. Shannon introduced OEIS A342367 in 2021; its comment conjectures that the sequence permutes the positive integers. A new Codex-assisted Lean certificate using Dirichlet’s theorem on primes in arithmetic progressions is disclosed in intake issue #196001. The proposer reports local Lean verification with Mathlib; official checker acceptance and novelty are not yet established.",
+  "references": [
+    "https://oeis.org/A342367",
+    "https://github.com/Smart-turtle/oeis-lean-proofs/blob/0fc697236a2cdd6d8c6df20d41858b608a967ff2/A342367.lean#L338"
+  ],
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Scott R. Shannon"
+  ],
+  "year": 2021,
+  "proposer": "Smart-turtle"
+}
