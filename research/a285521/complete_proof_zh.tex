@@ -1,0 +1,229 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\R}{\mathbb R}
+\title{连续整数列上严格凸多边形的最小高度\\\large OEIS A285521 高度公式的人类可读证明}
+\author{Smart-turtle 的形式化研究成果\\基于已合并 Lean 源码的中文证明重构}
+\date{2026年12月12日\quad 技术审查稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+对每个整数 $n\ge3$，在横坐标为 $1,2,\ldots,n$ 的整数格点中，每列选一个点，要求所有选点均为凸包的极点。本文证明最小纵坐标跨度为
+$H(n)=1+\lfloor m(m-1)/6\rfloor$，其中 $m=\lceil n/2\rceil$。
+最小可能的最大正整数纵坐标为 $a(n)=H(n)+1$，因此二者除以 $n^2$ 均趋于 $1/24$。证明由递推不变量、中央列的三种情形分类及六步周期构造组成。本文重构的是高度公式，不重新证明原注册命题的字典序中心对称性及第24行唯一性。
+\end{abstract}
+\section{定义与主定理}
+令 $\mathcal V_n$ 为所有正整数序列 $(y_1,\ldots,y_n)$，使每个 $(i,y_i)$ 都不在其余 $n-1$ 个点的凸包内。定义
+\[
+H(n)=\min_{y\in\mathcal V_n}(\max_i y_i-\min_i y_i),\qquad
+ a(n)=\min_{y\in\mathcal V_n}\max_i y_i.
+\]
+这些集合非空，例如取 $y_i=i^2$，各点均处于严格凸链上。由于跨度为非负整数，最小值存在。把最小纵坐标平移到1，不改变凸性或跨度，所以 $a(n)=H(n)+1$。最小跨度的字典序最小解也存在：将最小纵坐标归一为1后，仅有有限个候选序列。
+\begin{theorem}
+若 $m=\ceil{n/2}$，则对一切 $n\ge3$，
+\[
+\boxed{H(n)=1+\fl{\frac{m(m-1)}6}},\qquad
+\boxed{a(n)=2+\fl{\frac{m(m-1)}6}}.
+\]
+从而 $\lim_{n\to\infty}H(n)/n^2=\lim_{n\to\infty}a(n)/n^2=1/24$。
+\end{theorem}
+\section{几何问题的转换}
+将横坐标移至 $0,\ldots,W$（$W=n-1$），纵坐标移至 $[0,H]$。凸包有一条下边界链和一条上边界链；两个端点同时属于两条链，内部各列恰好属于其中一条。下链沿从左到右方向的相邻边斜率严格递增，上链严格递减。这是严格凸性的必要条件；反过来，若两条链共同连接同一对端点，且分别具有上述严格斜率性质，内部各列恰好由一条链占据，则每个内部下链点严格低于端点弦，每个内部上链点严格高于弦。各点都有支撑直线将其与其余点严格分开（在相邻两段的斜率之间取支撑斜率，端点用垂直直线），故均为极点。
+
+把上链的纵坐标反射为 $H-y$。现在两条链 $f_0,f_1$ 的斜率均严格递增，所有有效顶点的纵坐标非负，而且
+\begin{equation}\label{endpoints}
+f_0(0)+f_1(0)=f_0(W)+f_1(W)=H.
+\end{equation}
+以下称两条链为两个“颜色”。内部列只属于一种颜色，端点属于两种颜色。反转横坐标 $x\mapsto W-x$ 仍保留两条链的严格凸性（斜率反号且次序反转）。
+\section{递推不变量：凸链延伸的精确下界}
+\subsection{贪心延伸与状态压缩}
+若某条链最近一条边的斜率为 $u$，下一顶点距当前顶点水平距离为 $d>0$，严格递增斜率要求整数升高量 $r$ 满足 $r>du$，即
+\[
+ r\ge M(d,u):=\fl{du}+1.
+\]
+对于固定的后续颜色序列，取最小合法升高量是最优的：若两种实现具有相同的列位置，而第一种的两条链的最新纵坐标和最新斜率都不大于第二种，则单调性 $M(d,u)\le M(d,v)$（$u\le v$）保证一次贪心延伸后该关系仍成立。归纳到共同终点即可。因此任意实际延伸的终点和不小于贪心延伸的终点和。这里不要求初始斜率非负。
+
+扫描到第 $x$ 列时，当前链（active）最近顶点在 $x$，另一链（idle）最近顶点在 $x-d$。假设两链均已有两点，最新斜率分别为 $U,V$，纵坐标为 $Y,Z$。设
+\[
+ A=\{U\},\ B=\{V\},\quad S=\fl U+\fl V,\quad P=Y+Z+d\fl V,
+\]
+其中 $\{u\}=u-\fl u$。压缩状态为 $v=(A,B,d,S,P)$，$0\le A,B<1$，$d\ge1$。置
+\[
+ R=\fl{(d+1)B}+1,\qquad e=\mathbf 1_{R=d+1}.
+\]
+延伸当前链（记 K）时，新斜率为整数 $\fl U+1$；切换链（记 S）时，新斜率为 $\fl V+R/(d+1)$。代入定义，得到精确的贪心更新：
+\begin{align*}
+ K:\ &(0,B,d+1,S+1,P+S+1),\\
+ S:\ &(R/(d+1)-e,A,1,S+e,P+S+R).
+\end{align*}
+共同终点若在下一列，两链都延伸一次，最小终点和为
+\[
+ E(v)=P+S+1+R.
+\]
+记 $\operatorname{cost}(v,w)$ 为依照有限 K/S 字 $w$ 更新后再共同封口所得的终点和。
+\subsection{不变量及归纳证明}
+定义 $F(0)=1$，$F(t+1)=F(t)+1+\fl{t/3}$。通过将 $t$ 分为模3的三种余数（或直接求差），可验证
+\begin{equation}\label{F} F(t)=1+\fl{(t+2)(t+1)/6}.\end{equation}
+置 $b(u)=\mathbf 1_{u\ge1/2}$，$L=\mathbf 1_{d\ge2}$，$\Phi=3S+b(A)+b(B)$，$Q=P-F(t)$。称状态在时刻 $t$ 满足不变量，如果
+\begin{equation}\label{inv}
+\begin{gathered}
+0\le A,B<1,\ d\ge1,\qquad \Phi\ge t+L-1,\qquad Q\ge-2,\\
+ Q=-2\ \Longrightarrow\ A=0,\ B\ge1/2,\ d\ge2.
+\end{gathered}
+\end{equation}
+\begin{lemma}
+若状态满足\eqref{inv}，执行任一 K/S 步后在 $t+1$ 时仍满足\eqref{inv}，且 $E(v)\ge F(t+1)$。
+\end{lemma}
+\begin{proof}
+有 $1\le R\le d+1$，且 $R/(d+1)>B$，故更新后小数部分仍在 $[0,1)$。记更新量加撇号。先证
+$\Phi'\ge\Phi+1+L'-L$：K 步使 $\Phi$ 增加 $3-b(A)\ge2$，且 $L'=1$；S 步若 $e=1$，则增加 $3-b(B)\ge2$；若 $e=0$，小数部分 $R/(d+1)>B$，因此 $\Phi$ 不减。当 $d\ge2$ 时右侧要求的增量为0；当 $d=1,e=0$ 时 $R=1$，原 $B<1/2$ 而新小数部分为 $1/2$，增量正好为1。故第一条势函数不等式保持。
+
+设 $J=S-\fl{t/3}$。由 $\Phi\ge t+L-1$ 以及两个指示量均不超过1，得 $J\ge-1$；若 $J=-1$，则必须 $t\equiv0\pmod3$、$L=0$、$b(A)=b(B)=1$。尤其 $R\ge2$。若 $Q=-2$，则原不变量给出 $L=1,B\ge1/2$，因而 $J\ge0,R\ge2$。
+
+K 步有 $Q'=Q+J$。若 $Q=-2$，则 $J\ge0$；若 $Q\ge-1$，则 $J\ge-1$。所以 $Q'\ge-2$。等号时，或者原 $Q=-2$ 且 $J=0$，或者 $Q=-1,J=-1$；两种情形均有 $B\ge1/2$，K 步令 $A'=0,d'\ge2$。S 步有 $Q'=Q+J+R-1$。当 $Q=-2$ 时 $Q'\ge-1$；当 $Q\ge-1$ 且 $J=-1$ 时 $R\ge2$；其余情形 $J\ge0,R\ge1$。因此 S 步始终给 $Q'\ge-1$。
+
+最后 $E(v)-F(t+1)=Q+J+R$。分 $Q=-2$、$Q\ge-1,J=-1$、$Q\ge-1,J\ge0$ 三种情形，上述界均给出该差非负。
+\end{proof}
+对任意长为 $r$ 的字，归纳得 $\operatorname{cost}(v,w)\ge F(t+r+1)$。特别地，中心初态 $(0,0,2,0,0)$ 满足 $t=0$ 的不变量。
+\subsection{相邻异色顶点之后的延伸界}
+若将状态的 $P,S$ 改为 $P+\alpha,S+\beta$，其他量不变，则一次更新后 $S$ 之差仍为 $\beta$，$P$ 之差增加 $\beta$。故经过 $r$ 步再封口，终点和增加 $\alpha+(r+1)\beta$。
+
+当 $d=1$ 时，将 $P,S$ 归一到 $1,0$，所得状态满足 $t=1$ 的不变量；若 $A\ge1/2$，则还可归一到 $2,0$ 并使用 $t=2$ 的不变量。还原平移便有
+\begin{align}
+\operatorname{cost}(v,w)&\ge P+(r+1)S+F(r+2)-1,\label{normalcost}\\
+ A\ge1/2\ \Longrightarrow\quad\operatorname{cost}(v,w)&\ge P+(r+1)S+F(r+3)-2.\label{highcost}
+\end{align}
+
+把这些式子翻译回几何。设相邻两列 $x-1,x$ 属不同颜色，已知两条链各自的最后一条边，定义边 $u\to v$ 向终点 $W$ 的整数外推量
+\[
+ X_W(u,v;f)=f(v)+(W-v)\fl{\frac{f(v)-f(u)}{v-u}}.
+\]
+令 $d_0=W-x$，$C(d)=F(d+1)-1$。两条最后边外推量之和等于 $P+d_0S$（代入 $d=1$）。若 $d_0\ge1$，剩余字长度为 $d_0-1$，\eqref{normalcost} 及贪心比较给出
+\begin{equation}\label{endpointbound}H\ge X_W(\text{当前边})+X_W(\text{另一边})+C(d_0).
+\end{equation}
+若当前边斜率的小数部分至少 $1/2$，则可把 $C(d_0)$ 改为 $F(d_0+2)-2$。当 $d_0=0$ 时当前边已到终点，另一链还需一步，严格斜率条件至少比其整数外推多1；两种余量都等于1，故结论仍成立。
+\section{几何下界：奇数列的中央分类}
+\subsection{连续同色段的费用}
+考虑右侧距终点 $k$ 列的顶点 $c$，定义
+\begin{align*}
+ B(k,w)&=(w-2)k-\frac{(w-2)(w-1)}2,\\
+ D(k,w)&=B(k,w)+F(k-w+1)-F(k-1)\quad(2\le w\le k).
+\end{align*}
+若 $c,\ldots,c+w-1$ 同色，首个单位升高量至少 $\ell$，则严格递增且为整数的单位升高量至少为 $\ell,\ell+1,\ldots,\ell+w-2$。逐项求和，并用末段斜率向终点外推，得到
+\begin{equation}\label{run} X_W(\text{该链末边})\ge f(c)+k\ell+B(k,w).\end{equation}
+另一种情形是该链从 $c+1$ 开始连续占据 $w-1$ 列，到 $c+w-1$ 结束；进入 $c+1$ 的边的斜率整数部分为 $j$。则之后的单位升高量至少为 $j+1,\ldots,j+w-2$，从而末边外推至少为
+\begin{equation}\label{splitrun} f(c+1)+(k-1)j+B(k,w).\end{equation}
+当 $w=2$ 时第二式只是进入边的外推，$B(k,2)=0$。以上两式和\eqref{endpointbound}可在横坐标反向后应用于左端。
+
+由 $F$ 的递推直接相减，得 $D(k,2)=0$ 及
+\[
+ D(k,w+1)-D(k,w)=k-w-\fl{(k-w)/3}\ge0\quad(w<k).
+\]
+故 $D(k,w)\ge0$，亦即
+\begin{equation}\label{base} B(k,w)+C(k-w)=F(k-1)-1+D(k,w)\ge F(k-1)-1.\end{equation}
+另有 $B(k,3)=k-1$；当 $4\le w\le k$ 时 $D(k,w)\ge k-1$。后一不等式只需检验 $w=4$：$D(k,4)=(k-2)-\fl{(k-2)/3}+(k-3)-\fl{(k-3)/3}$，$k=4,5,6$ 直接成立，而 $k\ge7$ 时由去掉下取整后的下界 $(4k-10)/3\ge k-1$ 得证。
+
+\subsection{中央顶点左右均属于同色段}
+令 $W=2k$，$k\ge2$。中央列 $k$ 属颜色 $b$。设另一颜色最近的左、右顶点在 $k-u,k+v$，其中 $1\le u,v\le k$，两者之间所有内部顶点均为颜色 $b$。本情形 $u,v\ge2$。
+令 $\sigma$ 为另一链从 $k-u$ 到 $k+v$ 的边斜率，$j=\fl\sigma$，$f=\{\sigma\}$，$\delta=\mathbf 1_{f>0}$。令 $h$ 为中央颜色顶点纵坐标加上另一边在第 $k$ 列的线性插值，故 $h\ge0$。设 $\ell=f_b(k)-f_b(k-1)$，$z=\ell+j\in\mathbb Z$。右侧单位升高量至少 $\ell+1$，左侧反向首升高量为 $-\ell$。由\eqref{run}及\eqref{endpointbound}得到
+\begin{align}
+ H&\ge h-kz+B(k,u)-uf-(k-u)\delta+C(k-u),\label{longleft}\\
+ H&\ge h+k(z+1)+B(k,v)+vf+C(k-v).\label{longright}
+\end{align}
+为说明小数项，另一链右端外推量等于其中央插值加 $kj+vf$；左端反向外推量等于中央插值减 $kj+uf+(k-u)\delta$，因为 $\fl{-\sigma}=-j-\delta$。其余项正是同色段费用。两侧在返回另一颜色的列处均满足相邻异色条件。
+
+若 $z\ge0$，\eqref{longright}与\eqref{base}给 $H>F(k-1)-1$；若 $z\le-1$，左式在基准 $F(k-1)-1$ 之外至少多出 $k-uf-(k-u)\delta$，当 $f=0$ 时为 $k>0$，当 $f>0$ 时为 $u(1-f)>0$。由于 $H,F$ 为整数，总有 $H\ge F(k-1)$。
+\subsection{中央顶点处于同色段边缘}
+不失一般性（否则反向），$u=1,v\ge2$。设 $\ell=f_b(k+1)-f_b(k)$，其余 $j,f,\delta,h,z$ 同前。向左从相邻异色列 $k,k-1$ 延伸时，不需同色段费用，由\eqref{endpointbound}；向右使用\eqref{run}。得到
+\begin{align*}
+ H&\ge h-kz-f-(k-1)\delta+C(k-1),\\
+ H&\ge h+kz+B(k,v)+vf+C(k-v).
+\end{align*}
+其中 $C(k-1)=F(k)-1\ge F(k-1)$。若 $f=0,z\le0$，第一式直接给结论；若 $f=0,z\ge1$，第二式严格大于 $F(k-1)-1$。若 $f>0,z\le-1$，第一式至少为 $F(k-1)+1-f$；若 $f>0,z\ge0$，第二式因 $vf>0$ 严格大于基准。故仍有 $H\ge F(k-1)$。
+\subsection{孤立中央顶点（两邻列均为另一颜色）}
+现在 $u=v=1$。设中央颜色的前、后顶点分别在 $k-p,k+q$，$2\le p,q\le k$。令中央纵坐标为 $Y$，另一颜色在 $k-1,k+1$ 的纵坐标为 $Z_L,Z_R$。用欧几里得余数写成
+\begin{align*}
+ f_b(k-p)&=Y-pA+a, &0\le a<p,\\
+ f_b(k+q)&=Y+qJ+b, &0\le b<q,\\
+ Z_R-Z_L&=2t+\delta, &\delta\in\{0,1\},
+\end{align*}
+其中 $A,J,t,a,b$ 为整数，$A$ 是左边斜率的上取整，$J$ 是右边斜率的下取整。严格凸性要求
+\begin{equation}\label{order} A-a/p<J+b/q\quad\Longleftrightarrow\quad A-J<a/p+b/q.\end{equation}
+向右，第 $k+1$ 至 $k+q-1$ 列均为另一颜色。其入边整数斜率为 $t$；中央颜色返回时的边外推量是 $Y+kJ+b$。对另一颜色应用\eqref{splitrun}，随后应用\eqref{endpointbound}，得
+\begin{align*}
+H&\ge Y+kJ+b+Z_R+(k-1)t+B(k,q)+C(k-q),\\
+H&\ge Y-kA+a+Z_L-(k-1)(t+\delta)+B(k,p)+C(k-p).
+\end{align*}
+第二式为左向的同一论证，$\fl{-(Z_R-Z_L)/2}=-t-\delta$。当 $q=3,b=2$ 时，右侧返回边的小数部分 $2/3\ge1/2$，故可把右式的余量 $C(k-q)$ 提升为 $F(k-1)-2$；当 $p=3,a=2$ 时左式同样成立。
+
+反设 $H\le F(k-1)-1$。令 $h=2Y+Z_L+Z_R\ge\delta$（因为两非负整数的差若为奇数，其和至少为1），$X=A+t+\delta$，$T=J+t$。将上述两式用\eqref{base}改写、乘以2并消去 $F(k-1)-1$，得
+\begin{align}
+ h-2kX+2a+\delta+2D(k,p)&\le0,\label{isolatedL}\\
+ h+2kT+2b+\delta+2D(k,q)&\le0.\label{isolatedR}
+\end{align}
+所有非斜率项非负，故 $X\ge0,T\le0$。若 $X=0$，则\eqref{isolatedL}迫使 $a=\delta=0$，由\eqref{order}有整数 $A-J\le0$；而 $A-J=X-T-\delta=-T\ge0$，于是 $T=0$，右式迫使 $b=0$，与严格不等式矛盾。若 $T=0$，对称推理（先得 $b=\delta=0$）也矛盾。故 $X\ge1,T\le-1$。
+
+由\eqref{order}及 $a/p+b/q<2$，$A-J\le1$；但 $A-J=X-T-\delta\ge2-\delta$。只能有 $\delta=1,X=1,T=-1,A-J=1$，且 $a,b\ge1$（否则余数和小于1）。若 $p\ge4$，则 $D(k,p)\ge k-1$，左式左侧至少 $1-2k+2+1+2(k-1)=2>0$；若 $q\ge4$，右式同样矛盾。因此 $p,q\in\{2,3\}$。为使 $a/p+b/q>1$，至少一侧必须为分母3、余数2（否则每项不超过 $1/2$）。使用该侧的增强余量：在\eqref{isolatedL}或\eqref{isolatedR}中以 $k-2$ 替代 $D$（因为 $B(k,3)=k-1$，增强余量为 $F(k-1)-2$）。对应左侧至少为 $1-2k+4+1+2(k-2)=2>0$，最后矛盾。
+
+三种情形穷尽中央列。因此所有 $2k+1$ 列的严格凸多边形都满足
+\begin{equation}\label{oddLB}H(2k+1)\ge F(k-1),\qquad k\ge2.\end{equation}
+对于偶数列，删去最右列，剩余各顶点仍是极点（其余点的凸包只会缩小），高度不增。因此 $H(2m)\ge H(2m-1)\ge F(m-2)$，$m\ge3$。
+\section{达到下界的构造：六步周期}
+取 $m\ge3$，$i=m-2$，$W=2m-1=2i+3$。在右半部分建立两条非负凸链，第一条初始顶点 $(i,0),(i+1,0)$，第二条初始顶点 $(i+2,0),(i+3,0)$。初始状态正是 $(0,0,2,0,0)$。从列 $i+4$ 至 $W-1$ 逐列贪心延伸，字长 $r=m-3$，最后两链均延伸至共同横坐标 $W$。贪心升高量为正，且每次新斜率严格增大。以下选择周期字
+\[
+ \underbrace{\mathrm{SSSKSK}}_{6\text{ 步}}\mathrm{SSSKSK}\cdots
+\]
+的前 $r$ 个字母。代入更新公式得到第一个周期的状态表：
+\begin{center}
+\begin{tabular}{c c c c c c c c}
+\toprule
+步数 & $A$ & $B$ & $d$ & $S$ & $P$ & $E(v)$ & $F(t+1)$\\\midrule
+0&0&0&2&0&0&2&2\\
+1&1/3&0&1&0&1&3&3\\
+2&1/2&1/3&1&0&2&4&4\\
+3&1/2&1/2&1&0&3&6&6\\
+4&0&1/2&2&1&4&8&8\\
+5&2/3&0&1&1&7&10&10\\
+6&0&0&2&2&9&13&13\\\bottomrule
+\end{tabular}
+\end{center}
+六步使 $(A,B,d)$ 恢复初始，$(S,P)$ 从 $(0,0)$ 变成 $(2,9)$。由于更新对 $S,P$ 的平移协变，任意时刻 $t$ 后再多一个完整周期，终点费用比原时刻增加 $9+2(t+1)=11+2t$。由\eqref{F}直接计算 $F(t+7)-F(t+1)=2t+11$。因此用六个余数类归纳可知任意字长 $r$ 的终点和为 $F(r+1)=F(m-2)$，记作 $H$。
+
+设延伸后的两条右链分别为 $L_R,U_R$（二者均为反射后的坐标）。建立全宽下链：右半取 $L_R$；左半取 $U_R$ 关于 $x=W/2$ 的水平反射，即纵坐标 $U_R(W-x)$。二者共享零高度水平边 $[i,i+1]$：$W-(i+2)=i+1$，$W-(i+3)=i$。左侧斜率由正变负且次序反转，故从左到右严格递增；中央斜率为0，右侧斜率严格递增且为正，故接合后的下链严格凸。上链取该下链关于 $(W/2,H/2)$ 的中心反射，纵坐标为 $H-L(W-x)$，具有严格递减的斜率。端点纵坐标分别为 $U_R(W)$、$L_R(W)$，由终点和为 $H$ 知上下链在两端一致。每个内部列恰好由一条链占据：在中央右侧由 $L_R,U_R$ 的列分配决定，左侧则由反射决定。两链纵坐标都在 $[0,H]$，因为两条右链从0单调延伸且终点和为 $H$。由第2节的支撑线论证，得到一个严格凸 $2m$ 边形。
+
+于是 $H(2m)\le F(m-2)$；删去最右列，得 $H(2m-1)\le F(m-2)$。当 $m=2$，三列可用 $(0,0,1)$，四列可用 $(0,0,1,1)$，高度均为1；高度0会使至少3点共线，故不可能。将构造纵坐标整体加1、横坐标整体加1，满足原定义。结合下界与\eqref{F}，主公式得证。
+\section{渐近公式及结论范围}
+由于 $m=\ceil{n/2}=n/2+O(1)$，且下取整误差小于1，
+\[
+ H(n)=\frac{m(m-1)}6+O(1)=\frac{n^2}{24}+O(n).
+\]
+从而 $H(n)/n^2\to 1/24$；$a(n)=H(n)+1$ 具有同一极限。更具体地，对 $n\ge3$，有 $n\le2m\le n+1$，从而
+\[
+ n^2-2n\le4m(m-1)\le n^2-1,
+\]
+所以 $n^2/24-n/12\le H(n)\le n^2/24+1$，而 $a(n)\le n^2/24+2$。两种比值的绝对误差都不超过 $1/n$。
+
+这回答的是 Kagey 问题中关于最优高度增长的子问题，而非极限形状问题。本文推导未声称历史优先权；原始三项命题的认证也不能自动等同于本公式的独立 Lean 编译或论文同行评审。
+\section*{与 Lean 证明的对应关系及复核状态}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}}
+\toprule
+本文内容 & 已合并源码中的对应位置\\\midrule
+递推函数与不变量 & \texttt{PolygonArm.F\_closed}, \texttt{inv\_step}, \texttt{inv\_endpoint}（16--295行）\\
+贪心和端点界 & \texttt{PolygonArmGeometry}（460--895行）；\texttt{PolygonCenterGeometry}（1683--1820行）\\
+同色段与中央分类 & \texttt{PolygonRunGeometry}；\newline\texttt{PolygonArm.odd\_singleton\_impossible}, \texttt{odd\_long\_two}, \texttt{odd\_long\_one}（2593--2742行）；\texttt{PolygonOddWiring.odd\_lower}（3826行起）\\
+构造性上界 & \texttt{PolygonArmLanguage.cycle\_cost}（3453行附近）；\newline\texttt{PolygonArmConstruct}（4109--4827行）；\texttt{PolygonArmSource.even\_upper}（4936行起）\\
+精确高度与小规模 & \texttt{PolygonRowHeight.even\_height}, \texttt{odd\_height}（4982--5003行）；\texttt{PolygonSmallSite.site3} 至 \texttt{site8}（5347--5420行）\\
+\bottomrule
+\end{tabular}
+\end{center}
+原源码固定提交：\href{https://github.com/lefttosolve2/open-math-agents/blob/63f9b9ae0b6d0ef3906720dc802c693cc8294d67/proofs/oeis-a285521.lean}{63f9b9ae0b6d0ef3906720dc802c693cc8294d67}。原 PR：\href{https://github.com/lefttosolve2/open-math-agents/pull/199524}{\#199524}。原问题：\href{https://oeis.org/A285521}{OEIS A285521}；\href{https://peterkagey.com/problems/005/}{Peter Kagey, Problem 5}。原形式化研究使用 Codex / GPT-6，原 PR 对 Air-crypto 的小规模弦测试亦有注明。本文由 ChatGPT 辅助重构，尚需作者及独立数学审稿人检查。配套 Lean 文件是尚未编译的附加验证稿，不能把本 PDF 或数值核验称为新的内核认证。
+\end{document}
