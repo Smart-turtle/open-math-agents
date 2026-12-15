@@ -2,12 +2,10 @@
   "id": "oeis-a362743-conjecture-2",
   "title": "Distinct power-sum representations for all bases with even product (OEIS A362743, Conjecture 2)",
   "statement": "For every pair of integers $k,m\\ge 2$ with $km$ even, does there exist an integer $N$ such that every integer $n\\ge N$ is a finite sum of pairwise distinct numerical values of the form $k^a+m^b$, where $a,b$ are nonnegative integers?",
-  "why_open": "Zhi-Wei Sun stated this conjecture in OEIS A362743 in 2023. The existing catalogue entry concerns a fixed-base exception classification, not this general assertion. Two public Lean certificates now claim the general result: Krgrocon's SunGeneral.lean (2026-11-28) and Smart-turtle's A362743.lean (2026-12-05). This proposal requests statement and certificate review, not a claim that the problem remains unsolved or that the later certificate has priority. Eligibility for catalogue intake is for reviewers to decide.",
+  "why_open": "Zhi-Wei Sun stated this conjecture in OEIS A362743 in 2023. The existing catalogue entry concerns a fixed-base exception classification, not this general assertion. This proposal requests review of the general statement and Smart-turtle's linked Lean proof. It makes no claim that the problem remains unsolved or that this proof has priority.",
   "references": [
     "https://oeis.org/A362743",
-    "https://github.com/Krgrocon/open-math-agents/blob/b781b661e597d55e610a84ad5387983c6e20961a/research/SunGeneral.lean",
-    "https://github.com/Smart-turtle/oeis-lean-proofs/blob/0fc697236a2cdd6d8c6df20d41858b608a967ff2/A362743.lean#L681",
-    "https://github.com/lefttosolve2/open-math-agents/pull/7555#issuecomment-7235717179"
+    "https://github.com/Smart-turtle/oeis-lean-proofs/blob/0fc697236a2cdd6d8c6df20d41858b608a967ff2/A362743.lean#L681"
   ],
   "fields": [
     "Number Theory",
