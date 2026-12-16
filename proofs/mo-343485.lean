@@ -67,6 +67,10 @@ private noncomputable def X : P := ⟨0,0,1,0⟩
 private noncomputable def Y : P := ⟨0,0,0,1⟩
 private noncomputable def H : P := ⟨1/2,0,0,0⟩
 
+/-- The difference of the two squared separations from O and L has
+bounded range. Surjectivity lets us test that difference after applying
+f at arbitrary v. This pins down the null coordinate without assuming
+in advance that f is affine. -/
 private theorem nullAxis {f : P → P} (hf : Iso f) :
     ∃ e : ℝ, e^2 = 1 ∧ ∀ p, inside p → (f p).u = e*p.u := by
   have zo : inside O := by norm_num [inside,O]
@@ -192,6 +196,9 @@ private theorem solveXY {a b c d x y t z : ℝ}
   · linear_combination a*h - s*b*k - x*u - b*(b*x-a*y)*h3
   · linear_combination b*h + s*a*k - y*u - a*(a*y-b*x)*h3
 
+/-- Recover the last coordinate by comparison with O. On its own
+null leaf this comparison loses the v term, so first compare H with O
+and then use H as the reference event. -/
 private theorem recoverV {f : P → P} (hf : Iso f) {h : Param} (hh : valid h)
     (base : (f O).v = (act h O).v)
     (same : ∀ p, inside p → (f p).u = (act h p).u ∧
@@ -304,6 +311,9 @@ private theorem normalForm (f : P → P) :
       rw [eq p hp,eq q hq]
       exact d _ _ hp hq
 
+/-- Each choice of the two group signs has two overlapping rational
+charts. The chart sign selects a missing pole, leaving exactly the six
+free coordinates t, i, j, k, l and m. -/
 private theorem atlas : SixCharts := by
   refine ⟨?_,?_,?_⟩
   · intro e s r t i j k l m he hs hr
