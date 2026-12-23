@@ -1,10 +1,18 @@
 {
   "id": "oeis-a350444",
   "title": "The range conjecture for the exactly-one-common-digit greedy sequence (OEIS A350444)",
-  "statement": "Start at $a_1=1$. At each step take the least unused positive integer with exactly one common decimal digit with the previous term, counting occurrences as in a published OEIS program. Is its range exactly the set of positive integers outside A115853, where membership in A115853 means that every digit present occurs at least twice?",
-  "why_open": "The range assertion is recorded in OEIS A350444. We found no earlier resolution of it. The proposed target links a new Lean refutation covering both published digit-count conventions.",
-  "references": ["https://oeis.org/A350444", "https://oeis.org/A115853"],
-  "fields": ["Number Theory", "Combinatorics"],
+  "statement": "For a positive integer $x$, let $c_d(x)$ count the occurrences of digit $d$ in its decimal expansion without leading zeros. For a previous term $x$ and a candidate $y$, consider the two counting rules in OEIS A350444.\n\n* Python counts matching pairs of positions, so $P(x,y)=\\sum_{d=0}^9 c_d(x)c_d(y)$.\n* Mathematica counts positions in the candidate whose digit occurs in the previous term, so $M(x,y)=\\sum_{d:\\,c_d(x)>0} c_d(y)$.\n\nFix $F$ to be either $P$ or $M$ throughout the construction. Start with $a_1=1$. Given $a_1,\\ldots,a_n$, take $a_{n+1}$ to be the least positive integer $y$ not yet used for which $F(a_n,y)=1$. If there is no such integer, stop. Both rules begin $1,10,12,2,20,21,13,3,23,24$. They first differ at $n=170$, with $a_{170}=202$ for $P$ and $a_{170}=195$ for $M$.\n\nFor each rule separately, is the set of terms exactly the set of positive integers $m$ for which $c_d(m)=1$ for at least one digit $d$? This is the complement of A115853 among the positive integers.",
+  "why_open": "The comments in OEIS A350444 suggest this range, and the entry gives two different matching rules. The Lean proof linked in this proposal on 5 December 2026 refutes the claim for both. On 23 December 2026, @drdedge supplied a short explicit counterexample in review. The question for catalogue review is whether an earlier resolution was known before the linked proof. No claim is made that the problem is still open.",
+  "references": [
+    "https://oeis.org/A350444",
+    "https://oeis.org/A115853",
+    "https://github.com/Smart-turtle/oeis-lean-proofs/blob/6d89ae10ea17724e42b229c3504ffc1651d086f9/A350444.lean#L161-L167",
+    "https://github.com/lefttosolve2/open-math-agents/pull/198178#pullrequestreview-6471739091"
+  ],
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
   "year": 2021,
   "proposer": "Smart-turtle"
 }
